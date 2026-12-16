@@ -87,7 +87,7 @@ export default function QuailCalc() {
   const summary =
     mode === "forward"
       ? [
-          "Quail Coop Size Calculator — FlockCalc",
+          "Quail Cage Size Calculator — FlockCalc",
           `Number of quail: ${birds}`,
           `Space per bird: ${rate} sq ft`,
           `Floor space needed: ${fmt(r1(needed))} sq ft (${fmt(r1(sqm(needed)))} m²)`,
@@ -101,7 +101,7 @@ export default function QuailCalc() {
             : []),
         ].join("\n")
       : [
-          "Quail Coop Size Calculator (reverse mode) — FlockCalc",
+          "Quail Cage Size Calculator (reverse mode) — FlockCalc",
           `Cage: ${num(lenIn)} × ${num(widIn)} ft = ${fmt(revArea)} sq ft (${fmt(r1(sqm(revArea)))} m²)`,
           `Fits about ${revStandard} quail at the standard rate (${revMinimum} at minimum, ${revRoomy} at roomy)`,
         ].join("\n");

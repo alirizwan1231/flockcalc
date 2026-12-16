@@ -38,9 +38,9 @@ export const tools: Tool[] = [
   {
     slug: "quail-coop-size-calculator",
     path: "/quail-coop-size-calculator",
-    name: "Quail Coop Size Calculator",
-    shortName: "Quail Coop Size",
-    keyword: "quail coop size calculator",
+    name: "Quail Cage Size Calculator",
+    shortName: "Quail Cage Size",
+    keyword: "quail cage size calculator",
     blurb:
       "How much floor space Coturnix quail need, which cage sizes fit your covey, and how many quail fit in the cage you already have.",
   },
@@ -132,7 +132,7 @@ export const tools: Tool[] = [
     shortName: "Nesting Boxes & Roost",
     keyword: "nesting box calculator",
     blurb:
-      "Nesting boxes at one per four hens and total roost length at 10 inches per bird.",
+      "Nesting boxes at one per 3–4 hens and total roost length at about 1 ft per bird.",
   },
   {
     slug: "how-many-ducks-do-i-need",

@@ -45,7 +45,7 @@ export const CHICKEN_RATES: Record<
   ChickenSize,
   { label: string; coop: number; run: number }
 > = {
-  bantam: { label: "Bantam", coop: 2, run: 6 },
+  bantam: { label: "Bantam", coop: 2, run: 8 },
   standard: { label: "Standard", coop: 3.5, run: 10 },
   large: { label: "Large / heavy breeds", coop: 4.5, run: 12 },
 };
@@ -55,9 +55,9 @@ export function chickenSpace(birds: number, size: ChickenSize) {
   return {
     coopSqft: birds * rate.coop,
     runSqft: birds * rate.run,
-    roostInches: birds * 10,
-    roostFeet: (birds * 10) / 12,
-    nestingBoxes: Math.max(1, Math.ceil(birds / 4)),
+    roostInches: birds * ROOST_IN_PER_BIRD,
+    roostFeet: (birds * ROOST_IN_PER_BIRD) / 12,
+    nestingBoxes: Math.max(1, Math.ceil(birds / HENS_PER_NEST_BOX)),
   };
 }
 
@@ -256,8 +256,8 @@ export function runShapes(areaSqft: number) {
 
 /* ---------------- Nesting box + roost maths -------------------------------- */
 
-export const HENS_PER_NEST_BOX = 4;
-export const ROOST_IN_PER_BIRD = 10;
+export const HENS_PER_NEST_BOX = 3.5;
+export const ROOST_IN_PER_BIRD = 12;
 export const IN_TO_M = 0.0254;
 
 export function nestingAndRoost(hens: number) {

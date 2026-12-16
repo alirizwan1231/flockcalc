@@ -65,7 +65,7 @@ export default function Footer() {
               <Link
                 href="/chicken-coop-size-calculator"
                 className="btn btn-primary has-arrow"
-                style={{ marginTop: "auto" }}
+                style={{ marginTop: 20 }}
               >
                 Start calculating
                 <span className="btn-arrow" aria-hidden="true">
@@ -83,7 +83,17 @@ export default function Footer() {
           <nav aria-label="All calculators">
             <p className="footer-head">Calculators</p>
             <ul>
-              {tools.map((t) => (
+              {tools.slice(0, 7).map((t) => (
+                <li key={t.slug}>
+                  <Link href={t.path}>{t.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="More calculators">
+            <p className="footer-head">More calculators</p>
+            <ul>
+              {tools.slice(7).map((t) => (
                 <li key={t.slug}>
                   <Link href={t.path}>{t.name}</Link>
                 </li>
@@ -97,7 +107,22 @@ export default function Footer() {
                 <Link href="/">Home</Link>
               </li>
               <li>
+                <Link href="/guides">Guides</Link>
+              </li>
+              <li>
+                <Link href="/blog">Blog</Link>
+              </li>
+              <li>
                 <Link href="/about">About</Link>
+              </li>
+              <li>
+                <Link href="/contact">Contact</Link>
+              </li>
+              <li>
+                <Link href="/privacy">Privacy</Link>
+              </li>
+              <li>
+                <Link href="/terms">Terms</Link>
               </li>
               <li>
                 <a href={`mailto:${site.contactEmail}`}>Email us</a>
@@ -115,6 +140,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/#faq-heading">Frequently asked questions</Link>
+              </li>
+              <li>
+                <Link href="/embed">Embed a calculator</Link>
+              </li>
+              <li>
+                <Link href="/free-printable-coop-chart">
+                  Free printable coop chart
+                </Link>
               </li>
             </ul>
           </nav>

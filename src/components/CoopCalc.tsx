@@ -66,8 +66,8 @@ export default function CoopCalc() {
     `Number of chickens: ${birds} (${rate.label})`,
     `Coop (indoor floor): ${fmt(r1(s.coopSqft))} sq ft (${fmt(r1(sqm(s.coopSqft)))} m²)`,
     `Run (outdoor): ${fmt(r1(s.runSqft))} sq ft (${fmt(r1(sqm(s.runSqft)))} m²)`,
-    `Roost length (10 in per bird): ${fmt(r1(s.roostInches))} in (${fmt(r1(s.roostFeet))} ft)`,
-    `Nesting boxes: ${s.nestingBoxes} ${s.nestingBoxes === 1 ? "box" : "boxes"} (1 per 4 hens)`,
+    `Roost length (12 in per bird): ${fmt(r1(s.roostInches))} in (${fmt(r1(s.roostFeet))} ft)`,
+    `Nesting boxes: ${s.nestingBoxes} ${s.nestingBoxes === 1 ? "box" : "boxes"} (1 per 3–4 hens)`,
     "Coop footprints that fit: " +
       chips.map((f) => `${f.l} × ${f.w} ft`).join("; "),
   ].join("\n");

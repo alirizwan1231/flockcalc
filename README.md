@@ -2,7 +2,7 @@
 
 Free calculators for backyard chickens, quail and ducks — coop/cage sizes, how many hens you need, and cost per egg.
 
-Next.js 15 (App Router) + TypeScript, statically generated, no backend. Design language: DM Serif Display + DM Sans on cream (#FBF8F1) with ink (#10231A) 2px borders and amber (#F4B31F) hard offset shadows.
+Next.js 15 (App Router) + TypeScript, statically generated, no backend. Design language: super.cx-style — off-white background, deep indigo #1D1440 panels, violet #7C3AED, green #4BE07F pill CTAs, floating pill nav; fonts Sora (display) + Inter (body). 14 calculators + home + about (16 routes).
 
 ## Run locally
 
@@ -14,7 +14,7 @@ npm run build   # production build
 
 ## Deploy
 
-Deployed on Vercel (project `flockcalc`). Production URL: https://flockcalc-red.vercel.app — custom domain flockcalc.site to be attached later.
+Deployed on Vercel (project `flockcalc`, direct-upload deploys — never pass teamId; upload names are `src/<path>`; create_deployment needs projectSettings {rootDirectory: 'src', framework: 'nextjs'}). Production: https://flockcalc.site (also https://flockcalc-red.vercel.app). Google Search Console domain property verified, sitemap submitted.
 
 ## Rename the brand
 

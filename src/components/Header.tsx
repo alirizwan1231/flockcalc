@@ -9,7 +9,7 @@ import { site, tools } from "@/lib/site";
 
 /** Floating pill nav links — short labels, super.cx style. */
 const NAV = [
-  { href: tools[0].path, label: "Quail Coop" },
+  { href: tools[0].path, label: "Quail Cage" },
   { href: tools[1].path, label: "Chickens" },
   { href: tools[2].path, label: "Cost per Egg" },
   { href: tools[3].path, label: "Ducks" },
@@ -53,6 +53,24 @@ export default function Header() {
 
           <div className="header-right">
             <Link
+              href="/guides"
+              className="about-link"
+              aria-current={pathname === "/guides" ? "page" : undefined}
+            >
+              Guides
+            </Link>
+            <Link
+              href="/blog"
+              className="about-link"
+              aria-current={
+                pathname === "/blog" || pathname.startsWith("/blog/")
+                  ? "page"
+                  : undefined
+              }
+            >
+              Blog
+            </Link>
+            <Link
               href="/about"
               className="about-link"
               aria-current={pathname === "/about" ? "page" : undefined}
@@ -90,7 +108,12 @@ export default function Header() {
           className={`mobile-menu${open ? " is-open" : ""}`}
         >
           <nav className="mobile-nav" aria-label="Site">
-            {[...tools, { path: "/about", name: "About" }].map((t) => (
+            {[
+              ...tools,
+              { path: "/guides", name: "Guides" },
+              { path: "/blog", name: "Blog" },
+              { path: "/about", name: "About" },
+            ].map((t) => (
               <Link
                 key={t.path}
                 href={t.path}

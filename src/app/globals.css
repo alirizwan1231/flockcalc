@@ -185,6 +185,15 @@ h3 {
   color: var(--ink);
 }
 
+/* Blog byline under the page head */
+.byline {
+  text-align: center;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--secondary);
+  margin: -16px 0 4px;
+}
+
 /* ---------- Sections ---------- */
 
 .section-block {
@@ -1964,19 +1973,20 @@ table.data td:first-child {
 /* Dark indigo band with 3 light cards */
 .footer-band {
   background: linear-gradient(160deg, var(--indigo-2), var(--indigo) 60%);
-  padding: 56px 0 64px;
+  padding: 48px 0;
 }
 
 .footer-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
   gap: 20px;
+  align-items: start;
 }
 
 .footer-card {
   background: var(--white);
   border-radius: var(--r-card);
-  padding: 30px;
+  padding: 26px 28px;
   color: var(--ink);
   display: flex;
   flex-direction: column;
@@ -2043,7 +2053,7 @@ table.data td:first-child {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: auto;
+  margin-top: 16px;
   font-weight: 700;
   font-size: 15.5px;
   color: var(--ink);
@@ -2066,13 +2076,13 @@ table.data td:first-child {
 
 /* Light link columns below the band */
 .footer-light {
-  padding: 52px 0 0;
+  padding: 44px 0 0;
 }
 
 .footer-cols {
-  display: flex;
-  gap: 80px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
 }
 
 .footer-head {
@@ -2110,8 +2120,8 @@ table.data td:first-child {
 }
 
 .footer-base {
-  padding: 24px 0 42px;
-  margin-top: 40px;
+  padding: 24px 0 38px;
+  margin-top: 34px;
   border-top: 1px solid var(--line);
 }
 
@@ -2265,7 +2275,8 @@ table.data td:first-child {
   }
 
   .footer-cols {
-    gap: 40px;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 28px;
   }
 }
 
@@ -2376,6 +2387,97 @@ table.data td:first-child {
   .site-footer {
     margin-top: 64px;
   }
+
+  /* --- Readability pass: type scale, tables, cards, touch targets --- */
+
+  h1 {
+    font-size: 31px;
+    line-height: 1.12;
+  }
+
+  h2 {
+    font-size: 25px;
+    line-height: 1.18;
+    margin-bottom: 20px;
+  }
+
+  /* Hero headline: 45px uppercase min-content is wider than a phone
+     column and pushes the page sideways — shrink it on small screens */
+  .hero-panel h1 {
+    font-size: 31px;
+    line-height: 1.16;
+  }
+
+  /* Data tables: let cell text wrap so a phone shows the numbers
+     instead of a sideways-scrolling strip */
+  table.data {
+    min-width: 500px;
+  }
+
+  table.data th {
+    padding: 14px 14px 10px;
+  }
+
+  table.data td {
+    padding: 12px 14px;
+    font-size: 15px;
+    white-space: normal;
+  }
+
+  .table-wrap {
+    border-radius: 20px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .workbench {
+    padding: 22px 18px;
+    border-radius: 24px;
+  }
+
+  .field {
+    margin-bottom: 26px;
+  }
+
+  .faq-item summary {
+    padding: 14px 12px 14px 20px;
+  }
+
+  .faq-q {
+    font-size: 16px;
+  }
+
+  .faq-a {
+    padding: 0 20px 20px;
+  }
+
+  .faq-a p {
+    font-size: 16px;
+  }
+
+  .related-card {
+    padding: 22px;
+  }
+
+  .related-name {
+    font-size: 20px;
+  }
+
+  /* Long links inside prose must never push the page sideways */
+  .section-block a,
+  .faq-a a,
+  .prose-grid a {
+    overflow-wrap: break-word;
+  }
+
+  input[type="range"].count-slider::-webkit-slider-thumb {
+    width: 30px;
+    height: 30px;
+  }
+
+  input[type="range"].count-slider::-moz-range-thumb {
+    width: 30px;
+    height: 30px;
+  }
 }
 
 /* ---------- Reduced motion ---------- */
@@ -2432,4 +2534,118 @@ table.data td:first-child {
     color: #000;
     text-decoration: none;
   }
+}
+
+/* ---------- Embed widget (iframe) ---------- */
+
+.embed-body {
+  background: var(--bg);
+}
+
+.embed-shell {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 22px 18px 10px;
+}
+
+.embed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.embed-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.embed-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.embed-open {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--violet);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.embed-open:hover {
+  color: var(--violet-dark);
+  text-decoration: underline;
+}
+
+/* Inside an iframe the fixed mobile result bar is redundant and can
+   cover the attribution line — hide it there. */
+.embed-shell .mobile-result-bar {
+  display: none !important;
+}
+
+.embed-powered {
+  max-width: none;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--secondary);
+  padding: 16px 0 14px;
+  margin: 0;
+}
+
+.embed-powered a {
+  color: var(--violet);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.embed-powered a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Embed snippet (blogger copy-paste) ---------- */
+
+.snippet-box {
+  background: var(--indigo);
+  border-radius: var(--r-inner);
+  padding: 22px 24px;
+  margin: 0 0 1.1em;
+}
+
+.snippet-box pre {
+  margin: 0;
+  overflow-x: auto;
+}
+
+.snippet-box code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #e9e5fb;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.snippet-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.snippet-copied {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+/* Backstop: nothing may ever push the page sideways on small screens */
+body {
+  overflow-x: clip;
 }

@@ -24,8 +24,8 @@ export default function NestingCalc() {
   const summary = [
     "Nesting Box & Roost Calculator — FlockCalc",
     `Hens: ${hens}`,
-    `Nesting boxes needed: ${r.boxes} (1 per 4 hens)`,
-    `Total roost length: ${fmt(r1(r.roostFeet))} ft (${fmt(r1(r.roostInches))} in, ${fmt(r1(r.roostMeters))} m) at 10 in per bird`,
+    `Nesting boxes needed: ${r.boxes} (1 per 3–4 hens)`,
+    `Total roost length: ${fmt(r1(r.roostFeet))} ft (${fmt(r1(r.roostInches))} in, ${fmt(r1(r.roostMeters))} m) at 12 in per bird`,
     `Row of boxes: about ${fmt(r1(rowWidthFt))} ft of wall (12 in per box)`,
   ].join("\n");
 
@@ -44,11 +44,11 @@ export default function NestingCalc() {
         />
         <div className="form-note">
           <p>
-            Hens happily share nests: <strong>one box per four hens</strong>{" "}
+            Hens happily share nests: <strong>one box per 3–4 hens</strong>{" "}
             is the standard allowance, and more boxes mostly means more empty
             boxes — the whole flock often queues for one favourite. Roost
             space is the opposite: every bird needs her own{" "}
-            <strong>10 inches</strong> on the bar, every night.
+            <strong>12 inches</strong> on the bar, every night.
           </p>
         </div>
         <h3 className="subhead">Quick reference</h3>
@@ -76,7 +76,7 @@ export default function NestingCalc() {
             {r.boxes}
             <span className="unit"> {r.boxes === 1 ? "box" : "boxes"}</span>
           </div>
-          <div className="result-metric">1 box per 4 hens</div>
+          <div className="result-metric">1 box per 3–4 hens</div>
         </div>
         <PropBar
           segments={[
